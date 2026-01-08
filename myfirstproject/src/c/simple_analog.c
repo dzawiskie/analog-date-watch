@@ -26,9 +26,9 @@ static void battery_handler(BatteryChargeState state){
 
 
 static void bg_update_proc(Layer *layer, GContext *ctx) {
-  graphics_context_set_fill_color(ctx, GColorBlack);
+  graphics_context_set_fill_color(ctx, GColorDukeBlue);
   graphics_fill_rect(ctx, layer_get_bounds(layer), 0, GCornerNone);
-  graphics_context_set_fill_color(ctx, GColorBlack);
+  // graphics_context_set_fill_color(ctx, GColorBlack);
   for (int i = 0; i < NUM_CLOCK_TICKS; ++i) {
     gpath_draw_filled(ctx, s_tick_paths[i]);
   }
@@ -51,20 +51,20 @@ static void hands_update_proc(Layer *layer, GContext *ctx) {
 
 
   // second hand (uses too much battery?)
-  //graphics_context_set_stroke_color(ctx, GColorYellow);
-  //graphics_draw_line(ctx, second_hand, center);
+  graphics_context_set_stroke_color(ctx, GColorWhite);
+  graphics_draw_line(ctx, second_hand, center);
 
   // minute/hour hand
   graphics_context_set_fill_color(ctx, GColorWhite);
   graphics_context_set_stroke_color(ctx, GColorBlack);
 
-  gpath_rotate_to(s_minute_arrow, TRIG_MAX_ANGLE * t->tm_min / 60);
-  gpath_draw_filled(ctx, s_minute_arrow);
-  gpath_draw_outline(ctx, s_minute_arrow);
-
   gpath_rotate_to(s_hour_arrow, (TRIG_MAX_ANGLE * (((t->tm_hour % 12) * 6) + (t->tm_min / 10))) / (12 * 6));
   gpath_draw_filled(ctx, s_hour_arrow);
   gpath_draw_outline(ctx, s_hour_arrow);
+
+  gpath_rotate_to(s_minute_arrow, TRIG_MAX_ANGLE * t->tm_min / 60);
+  gpath_draw_filled(ctx, s_minute_arrow);
+  gpath_draw_outline(ctx, s_minute_arrow);
 
   // dot in the middle
   graphics_context_set_fill_color(ctx, GColorBlack);
@@ -133,12 +133,12 @@ text_layer_set_text(s_since_label6, string_name6);
 
 
 
-//static void handle_second_tick(struct tm *tick_time, TimeUnits units_changed) {
-  //layer_mark_dirty(window_get_root_layer(window));
-//}
-static void handle_minute_tick(struct tm *tick_time, TimeUnits units_changed) {
+static void handle_second_tick(struct tm *tick_time, TimeUnits units_changed) {
   layer_mark_dirty(window_get_root_layer(window));
 }
+//static void handle_minute_tick(struct tm *tick_time, TimeUnits units_changed) {
+//  layer_mark_dirty(window_get_root_layer(window));
+//}
 
 
 
@@ -170,35 +170,35 @@ static void window_load(Window *window) {
 
   
    s_since_label = text_layer_create(GRect(4,118,110,22));
-   text_layer_set_background_color(s_since_label, GColorBlack);
+   text_layer_set_background_color(s_since_label, GColorClear);
    text_layer_set_text_color(s_since_label, GColorYellow);  
    text_layer_set_font(s_since_label, fonts_get_system_font(FONT_KEY_ROBOTO_CONDENSED_21));
    text_layer_set_text_alignment(s_since_label, GTextAlignmentLeft);
    layer_add_child(s_date_layer, text_layer_get_layer(s_since_label));
 
    s_since_label2 = text_layer_create(GRect(4,96,110,22));
-   text_layer_set_background_color(s_since_label2, GColorBlack);
+   text_layer_set_background_color(s_since_label2, GColorClear);
    text_layer_set_text_color(s_since_label2, GColorYellow);  
    text_layer_set_font(s_since_label2, fonts_get_system_font(FONT_KEY_ROBOTO_CONDENSED_21));
    text_layer_set_text_alignment(s_since_label2, GTextAlignmentLeft);
    layer_add_child(s_date_layer, text_layer_get_layer(s_since_label2));
 
    s_since_label3 = text_layer_create(GRect(4,2,110,22));
-   text_layer_set_background_color(s_since_label3, GColorBlack);
-   text_layer_set_text_color(s_since_label3, GColorCyan);  
+   text_layer_set_background_color(s_since_label3, GColorClear);
+   text_layer_set_text_color(s_since_label3, GColorMintGreen);  
    text_layer_set_font(s_since_label3, fonts_get_system_font(FONT_KEY_ROBOTO_CONDENSED_21));
    text_layer_set_text_alignment(s_since_label3, GTextAlignmentLeft);
    layer_add_child(s_date_layer, text_layer_get_layer(s_since_label3));
 
    s_since_label4 = text_layer_create(GRect(4,24,110,22));
-   text_layer_set_background_color(s_since_label4, GColorBlack);
-   text_layer_set_text_color(s_since_label4, GColorCyan);  
+   text_layer_set_background_color(s_since_label4, GColorClear);
+   text_layer_set_text_color(s_since_label4, GColorMelon);  
    text_layer_set_font(s_since_label4, fonts_get_system_font(FONT_KEY_ROBOTO_CONDENSED_21));
    text_layer_set_text_alignment(s_since_label4, GTextAlignmentLeft);
    layer_add_child(s_date_layer, text_layer_get_layer(s_since_label4));
 
    s_since_label5 = text_layer_create(GRect(4,46,110,22));
-   text_layer_set_background_color(s_since_label5, GColorBlack);
+   text_layer_set_background_color(s_since_label5, GColorClear);
    text_layer_set_text_color(s_since_label5, GColorCyan);  
    text_layer_set_font(s_since_label5, fonts_get_system_font(FONT_KEY_ROBOTO_CONDENSED_21));
    text_layer_set_text_alignment(s_since_label5, GTextAlignmentLeft);
@@ -206,7 +206,7 @@ static void window_load(Window *window) {
 
 
   s_since_label6 = text_layer_create(GRect(105,118,60,22));
-  text_layer_set_background_color(s_since_label6, GColorBlack);
+  text_layer_set_background_color(s_since_label6, GColorClear);
   text_layer_set_text_color(s_since_label6, GColorWhite);  
   text_layer_set_font(s_since_label6, fonts_get_system_font(FONT_KEY_ROBOTO_CONDENSED_21));
   text_layer_set_text_alignment(s_since_label6, GTextAlignmentLeft);
@@ -214,8 +214,8 @@ static void window_load(Window *window) {
 
 
   s_since_label7 = text_layer_create(GRect(4,140,140,22));
-  text_layer_set_background_color(s_since_label7, GColorBlack);
-  text_layer_set_text_color(s_since_label7, GColorBrightGreen);  
+  text_layer_set_background_color(s_since_label7, GColorClear);
+  text_layer_set_text_color(s_since_label7, GColorScreaminGreen);  
   text_layer_set_font(s_since_label7, fonts_get_system_font(FONT_KEY_ROBOTO_CONDENSED_21));
   text_layer_set_text_alignment(s_since_label7, GTextAlignmentLeft);
   layer_add_child(s_date_layer, text_layer_get_layer(s_since_label7));
@@ -289,9 +289,9 @@ static void init() {
     s_tick_paths[i] = gpath_create(&ANALOG_BG_POINTS[i]);
   }
 
- // tick_timer_service_subscribe(SECOND_UNIT, handle_second_tick);
-//}
-tick_timer_service_subscribe(MINUTE_UNIT, handle_minute_tick);
+tick_timer_service_subscribe(SECOND_UNIT, handle_second_tick);
+// }
+// tick_timer_service_subscribe(MINUTE_UNIT, handle_minute_tick);
 battery_state_service_subscribe(battery_handler);
 
 //Calls battery update function ....

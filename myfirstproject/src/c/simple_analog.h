@@ -87,20 +87,22 @@ static const struct GPathInfo ANALOG_BG_POINTS[] = {
 };
 
 static const GPathInfo MINUTE_HAND_POINTS = {
-  4,
+  5,
   (GPoint []) {
     { -6, 10 },
     { 6, 10 },
-    { 5, -80 },
-    { -5, -80 }
+    { 6, -60 },
+    {0, -75},
+    { -6, -60 }
   }
 };
 
 static const GPathInfo HOUR_HAND_POINTS = {
-  4, (GPoint []){
+  5, (GPoint []){
     {-7, 10},
     {7, 10},
-    {6, -50},
-    {-6, -50}
+    {7, -40},
+    {0, -60},
+    {-7, -40}
   }
 };
